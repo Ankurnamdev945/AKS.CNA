@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKS CRIME NEWS AGENCY | मोबाइल पोर्टल</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --main-red: #c62828; --dark: #121212; --blue-verify: #007bff; }
+        
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; margin: 0; background: #f8f9fa; color: #333; line-height: 1.6; }
+
+        /* Header Section */
+        header { background: var(--dark); color: white; padding: 15px; text-align: center; border-bottom: 3px solid var(--main-red); }
+        .logo-main { font-size: 22px; font-weight: 800; letter-spacing: 1px; margin: 0; }
+        .tagline { font-size: 11px; color: #ffca28; text-transform: uppercase; margin-top: 4px; }
+
+        /* Mobile Sticky Navigation */
+        nav { background: #222; position: sticky; top: 0; z-index: 1000; display: flex; overflow-x: auto; white-space: nowrap; padding: 10px 5px; scrollbar-width: none; }
+        nav::-webkit-scrollbar { display: none; }
+        nav a { color: white; text-decoration: none; padding: 5px 15px; font-size: 14px; font-weight: bold; }
+        nav a.active { color: var(--main-red); }
+
+        /* Breaking News Ticker */
+        .ticker { background: #fff; border-bottom: 1px solid #ddd; display: flex; font-size: 13px; height: 35px; align-items: center; }
+        .ticker-label { background: var(--main-red); color: white; padding: 0 10px; height: 100%; display: flex; align-items: center; font-weight: bold; }
+        marquee { flex: 1; color: var(--main-red); font-weight: bold; }
+
+        /* Content Container */
+        .wrapper { max-width: 1100px; margin: 0 auto; padding: 15px; display: flex; flex-wrap: wrap; gap: 20px; }
+
+        /* Main News Feed */
+        .feed { flex: 2; min-width: 300px; }
+        .card { background: white; margin-bottom: 20px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card-img { width: 100%; height: 200px; background: #eee; display: flex; align-items: center; justify-content: center; color: #888; position: relative; }
+        .cat-tag { position: absolute; top: 10px; left: 10px; background: var(--main-red); color: white; padding: 2px 8px; font-size: 10px; border-radius: 3px; }
+        .card-body { padding: 15px; }
+        .card-title { font-size: 18px; margin: 0 0 10px; color: #111; font-weight: bold; line-height: 1.3; }
+        .card-meta { font-size: 11px; color: #777; }
+
+        /* Sidebar (Verification) */
+        .sidebar { flex: 1; min-width: 300px; }
+        .widget { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; border-top: 4px solid var(--blue-verify); }
+        .widget h3 { margin: 0 0 15px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+        
+        .search-box { display: flex; flex-direction: column; gap: 10px; }
+        input { padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; outline: none; }
+        input:focus { border-color: var(--blue-verify); }
+        .btn { background: var(--blue-verify); color: white; border: none; padding: 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px; }
+
+        /* Verification Result Result Card */
+        #verifyRes { display: none; margin-top: 15px; background: #f0f7ff; border: 1px solid #cce3ff; padding: 15px; border-radius: 8px; }
+        .v-top { color: #0056b3; font-weight: bold; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+        .v-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; border-bottom: 1px dashed #d1e3f8; padding-bottom: 3px; }
+
+        /* Footer */
+        footer { background: var(--dark); color: #888; text-align: center; padding: 30px 15px; font-size: 12px; }
+        footer b { color: #ccc; }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            .logo-main { font-size: 18px; }
+            .card-img { height: 180px; }
+            .card-title { font-size: 16px; }
+            .wrapper { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-main">AKS CRIME NEWS AGENCY</div>
+    <div class="tagline">रजिस्टर्ड न्यूज़ एजेंसी • सत्य की जीत</div>
+</header>
+
+<nav>
+    <a href="#" class="active">होम</a>
+    <a href="#">क्राइम</a>
+    <a href="#">ब्रेकिंग</a>
+    <a href="#">सत्यापन</a>
+    <a href="#">राजनीति</a>
+    <a href="#">वीडियो</a>
+    <a href="#">संपर्क</a>
+</nav>
+
+<div class="ticker">
+    <div class="ticker-label">BREAKING</div>
+    <marquee>AKS CRIME NEWS AGENCY: डिजिटल सत्यापन सेवा अब सभी पत्रकारों के लिए अनिवार्य।</marquee>
+</div>
+
+<div class="wrapper">
+    <div class="feed">
+        <div class="card">
+            <div class="card-img">
+                <span class="cat-tag">CRIME</span>
+                <i class="fa-solid fa-image fa-2x"></i>
+            </div>
+            <div class="card-body">
+                <h2 class="card-title">बड़ी खबर: शहर में भ्रष्टाचार के खिलाफ न्यूज़ एजेंसी की बड़ी कार्रवाई</h2>
+                <p style="font-size: 14px; color: #555;">हमारी टीम ने गुप्त ऑपरेशन के जरिए बड़े मामले का पर्दाफाश किया है...</p>
+                <div class="card-meta">Admin | 06 March 2026</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">
+                <span class="cat-tag">EXCLUSIVE</span>
+                <i class="fa-solid fa-image fa-2x"></i>
+            </div>
+            <div class="card-body">
+                <h2 class="card-title">क्षेत्रीय समस्याओं को लेकर सरकार ने उठाया सख्त कदम</h2>
+                <p style="font-size: 14px; color: #555;">लगातार मिल रही शिकायतों के बाद प्रशासन ने नई गाइडलाइन्स जारी की...</p>
+                <div class="card-meta">Admin | 06 March 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="widget">
+            <h3><i class="fa-solid fa-shield-check" style="color: var(--blue-verify);"></i> डिजिटल सत्यापन</h3>
+            <p style="font-size: 12px; color: #666; margin-bottom: 10px;">पत्रकार की यूनिक आईडी डालकर सर्च करें।</p>
+            <div class="search-box">
+                <input type="text" id="idVal" placeholder="ID: AKS-1001">
+                <button class="btn" onclick="checkID()">सर्च करें</button>
+            </div>
+
+            <div id="verifyRes">
+                <div class="v-top"><i class="fa-solid fa-circle-check"></i> VERIFIED (सत्यापित)</div>
+                <div class="v-row"><span>नाम:</span> <b id="n">---</b></div>
+                <div class="v-row"><span>पद:</span> <b id="r">---</b></div>
+                <div class="v-row"><span>मोबाइल:</span> <b id="m">---</b></div>
+                <div class="v-row"><span>आधार:</span> <b id="a">---</b></div>
+                <div style="text-align:center; margin-top:10px; font-size:12px; color:green; font-weight:bold;">
+                    Status: ACTIVE
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <b>&copy; 2026 AKS CRIME NEWS AGENCY</b><br>
+    सत्यमेव जयते | पंजीकृत न्यूज़ नेटवर्क<br
+</footer>
+
+<script>
+    // डमी डेटाबेस
+    const data = {
+        "AKS-1001": { name: "राजेश कुमार", role: "ब्यूरो चीफ", mob: "XXXXXX3210", aadhar: "XXXXXXXX9012" },
+        "AKS-1002": { name: "सुनील यादव", role: "रिपोर्टर", mob: "XXXXXX4455", aadhar: "XXXXXXXX1122" }
+    };
+
+    function checkID() {
+        const id = document.getElementById('idVal').value.toUpperCase().trim();
+        const res = document.getElementById('verifyRes');
+
+        if(data[id]) {
+            document.getElementById('n').innerText = data[id].name;
+            document.getElementById('r').innerText = data[id].role;
+            document.getElementById('m').innerText = data[id].mob;
+            document.getElementById('a').innerText = data[id].aadhar;
+            res.style.display = "block";
+        } else {
+            alert("AKS CRIME NEWS AGENCY: आईडी रिकॉर्ड में नहीं मिली।");
+            res.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
